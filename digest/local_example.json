@@ -1,0 +1,20 @@
+{
+  "users": [
+    {
+      "email": "you@example.org",
+      "follows": [
+        {"kind": "source", "openalex_id": "S157620343", "display_name": "American Sociological Review"},
+        {"kind": "source", "openalex_id": "S122471516", "display_name": "American Journal of Sociology"},
+        {"kind": "source", "openalex_id": "S98355519", "display_name": "Poetics"},
+        {"kind": "source", "openalex_id": "S181883320", "display_name": "Sociological Methodology"},
+        {"kind": "source", "openalex_id": "S9536269", "display_name": "Sociological Methods & Research"},
+        {"kind": "source", "openalex_id": "S2764360065", "display_name": "American Journal of Cultural Sociology"},
+        {"kind": "source", "openalex_id": "S29331042", "display_name": "Political Analysis"},
+        {"kind": "source", "openalex_id": "S4210196583", "display_name": "Journal of Computational Social Science"},
+        {"kind": "source", "openalex_id": "S59628311", "display_name": "Behavioral and Brain Sciences"},
+        {"kind": "source", "openalex_id": "S2739021930", "display_name": "Sociological Science"},
+        {"kind": "source", "openalex_id": "S61274580", "display_name": "Annual Review of Sociology"}
+      ]
+    }
+  ]
+}

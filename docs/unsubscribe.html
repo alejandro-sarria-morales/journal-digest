@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unsubscribe · Journal Digest</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121518);--ink:light-dark(#15181c,#e9ecee);--mute:light-dark(#5d6670,#9aa4ad);--acc:light-dark(#0f5e63,#6cc3c8)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px}
+main{max-width:480px}h1{font:600 32px/1.1 Georgia,serif;margin:0 0 12px}p{color:var(--mute)}a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="h">Unsubscribing…</h1>
+  <p id="p"></p>
+  <p><a href="./">Manage your list or resume emails</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const C=window.DIGEST_CONFIG||{},h=document.getElementById('h'),p=document.getElementById('p');
+const token=new URLSearchParams(location.search).get('token')||'';
+if(!/^[0-9a-f-]{36}$/i.test(token)){h.textContent='Link not recognized';p.textContent='Use the unsubscribe link from a digest email, or sign in to pause emails.'}
+else{
+  window.supabase.createClient(C.supabaseUrl,C.supabaseAnonKey).rpc('unsubscribe',{token}).then(({data,error})=>{
+    if(error||!data){h.textContent='Link not recognized';p.textContent='Sign in to pause emails instead.';return}
+    h.textContent='You are unsubscribed';p.textContent='No more digests will be sent. Your journal and author list is kept in case you sign in and resume.';
+  });
+}
+}
+</script>
+</body>
+</html>
